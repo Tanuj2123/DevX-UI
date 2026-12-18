@@ -51,19 +51,61 @@ const Login = () => {
 
 
   return (
-      <div className="flex justify-center">
-        <form className="flex flex-col items-center justify-center w-60 h-full mt-36 bg-base-300 p-10  m-2 rounded-lg">
-        <h1 className="text-center text-3xl mb-6">DevX</h1>
-        <input className="m-2 p-2 border border-black rounded-lg" type="email" placeholder="Email..." value={emailId} onChange={(e)=>setEmailId(e.target.value)}></input>
-        <input className="m-2 p-2 border border-black rounded-lg" type={showPassword?"text":"password"} placeholder="Password..." value={password} onChange={(e)=>setPassword(e.target.value)}></input>
-        <div className="flex items-center m-0 justify-start w-full">
-          <input className="mt-1" type="checkbox" onChange={(e)=>handleShowPassword(e)}></input><span className="ml-2">Show Password</span>
+    <div className="flex min-h-[calc(100vh-8.25rem)] items-center justify-center px-4 py-8">
+      <form
+        className="card w-full max-w-sm border border-base-300 bg-base-200 shadow-xl"
+        onSubmit={handleLogin}
+      >
+        <div className="card-body gap-4 p-6">
+          <div className="mb-1 text-center">
+            <h1 className="text-3xl font-bold">DevX</h1>
+            <p className="mt-1 text-sm text-base-content/60">Welcome back</p>
+          </div>
+
+          <label className="form-control w-full">
+            <span className="label-text mb-1 font-medium">Email</span>
+            <input
+              className="input input-bordered w-full"
+              type="email"
+              placeholder="Email..."
+              value={emailId}
+              onChange={(e)=>setEmailId(e.target.value)}
+              autoComplete="email"
+              required
+            />
+          </label>
+
+          <label className="form-control w-full">
+            <span className="label-text mb-1 font-medium">Password</span>
+            <input
+              className="input input-bordered w-full"
+              type={showPassword?"text":"password"}
+              placeholder="Password..."
+              value={password}
+              onChange={(e)=>setPassword(e.target.value)}
+              autoComplete="current-password"
+              required
+            />
+          </label>
+
+          <label className="flex w-full cursor-pointer items-center gap-2">
+            <input
+              className="checkbox checkbox-sm"
+              type="checkbox"
+              onChange={handleShowPassword}
+            />
+            <span className="text-sm">Show Password</span>
+          </label>
+
+          {errorMessage && <p className="text-sm text-error" role="alert">{errorMessage}</p>}
+
+          <p className="text-center text-sm">
+            New? <Link to="/signup" className="link link-primary">Sign Up Now</Link>
+          </p>
+          <button className="btn btn-primary mt-1 w-full" type="submit">Log In</button>
         </div>
-        <p className="text-red-600">{errorMessage}</p>
-        <p>New? <Link to="/signup" className="text-left text-blue-700">SignUp Now</Link></p>
-        <button className="px-4 py-2 mt-6 rounded-lg w-44 text-taupe-950 bg-slate-200 hover:bg-slate-50" type="submit" onClick={(e)=>handleLogin(e)}>Log In</button>
       </form>
-      </div>
+    </div>
   )
 }
 
